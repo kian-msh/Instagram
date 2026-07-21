@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/page-style.css' %}">
+    <title>{{ profile.username }}</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/page_style.css' %}">
+</head>
+<body>
+
+<div class="content">
+
+    <div class="header">
+        <div class="back">
+            <a href="{% url 'feed' %}">
+                <span class="back-arrow">❮</span>
+            </a>
+
+            <span class="back-id">
+                {{ profile.username }}
+            </span>
+        </div>
+
+        <div class="dots">...</div>
+    </div>
+
+    <div class="profile-info">
+
+        <a href="">
+            <div class="profile-pic">
+                <div class="ring">
+                    <div class="pic">
+                        <img class="story-pic" src="" alt="">
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <div class="information">
+
+            <div class="name">
+
+                {% if profile.first_name or profile.last_name %}
+                    {{ profile.first_name }} {{ profile.last_name }}
+                {% else %}
+                    {{ profile.username }}
+                {% endif %}
+
+            </div>
+
+            <div class="counter">
+
+                <div class="counts">
+                    <div class="posts-count">
+                        {{ posts.count }}
+                    </div>
+
+                    <div class="followers-count">
+                        0
+                    </div>
+
+                    <div class="following-count">
+                        0
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="posts">Posts</div>
+                    <div class="followers">Followers</div>
+                    <div class="following">Following</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-description">
+        <div class="des">
+            Bio coming soon...
+        </div>
+    </div>
+
+    <div class="bar">
+
+        {% if request.user == profile %}
+
+            <button class="follow-btn">
+                Edit Profile
+            </button>
+
+        {% else %}
+
+            <button class="follow-btn">
+                Follow
+            </button>
+
+            <button class="message-btn">
+                Message
+            </button>
+
+            <button class="suggestion-btn">
+                +👤
+            </button>
+
+        {% endif %}
+
+    </div>
+
+    <div class="suggestions">
+
+        <div class="suggestion-bar">
+            <div class="discover-people">
+                Discover people
+            </div>
+
+            <div class="see-all">
+                See all
+            </div>
+        </div>
+
+    </div>
+
+    <div class="highlight-bar">
+
+    </div>
+
+    <div class="post-bar">
+        <div class="icons">
+            <span class="post-icon">▦</span>
+            <span class="reels">▷</span>
+            <span class="reposts">↻</span>
+            <span class="tags">👤</span>
+        </div>
+    </div>
+
+    <div class="posts-view">
+
+        {% for post in posts %}
+
+            <a href="{% url 'post_detail' post.pk %}">
+
+                <div class="post-box">
+
+                    {% if post.pic %}
+                        <img
+                            class="post-pic"
+                            src="{{ post.pic.url }}"
+                            alt="{{ post.description }}"
+                        >
+                    {% endif %}
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p style="padding:20px;">
+                No posts yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

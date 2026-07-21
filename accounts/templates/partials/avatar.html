@@ -1,0 +1,10 @@
+{% if user_obj.profile.profile_pic %}
+    <img class="avatar-img" src="{{ user_obj.profile.profile_pic.url }}" alt="{{ user_obj.username }}">
+{% else %}
+    <div class="avatar-default">
+        <svg viewBox="0 0 24 24" class="avatar-default-icon">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+        </svg>
+    </div>
+{% endif %}

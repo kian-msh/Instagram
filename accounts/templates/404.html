@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<div class="error-box">
+    <h1>404</h1>
+    <p>That page doesn't exist.</p>
+    <a href="{% url 'feed' %}" class="btn-primary" style="max-width:200px; margin: 16px auto;">Back to feed</a>
+</div>
+{% endblock %}

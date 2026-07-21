@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Set up your profile{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+    <h1>Set up your profile</h1>
+    <p class="subtext">Add a photo and a short bio — you can skip this and do it later.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Finish</button>
+        <a href="{% url 'feed' %}" class="btn-secondary">Skip for now</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Delete Post</title>
+</head>
+<body>
+<div class="confirm-box">
+    <h1>Delete this post?</h1>
+    <p style="color:gray; margin-top:8px;">This can't be undone.</p>
+
+    <div class="actions">
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary btn-danger" style="width:100%;">Delete</button>
+        </form>
+        <a href="{% url 'feed' %}" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; border:1px solid rgb(59,59,59); border-radius:8px;">Cancel</a>
+    </div>
+</div>
+</body>
+</html>

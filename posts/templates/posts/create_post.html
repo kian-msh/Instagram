@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Create Post</title>
+</head>
+<body>
+<div class="auth-box">
+    <h1>Create Post</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Post</button>
+        <a href="{% url 'feed' %}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
