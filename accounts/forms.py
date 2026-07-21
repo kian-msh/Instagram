@@ -23,7 +23,6 @@ class RegisterForm(UserCreationForm):
 
 
 class ProfileForm(forms.ModelForm):
-    """Used both for onboarding right after signup, and later for 'Edit Profile'."""
     first_name = forms.CharField(required=False, max_length=150)
     last_name = forms.CharField(required=False, max_length=150)
 
